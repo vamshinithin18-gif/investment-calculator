@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestWise | Investment Calculator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                InvestWise
+            </div>
+
+            <div class="nav-label">
+                <span class="status-dot"></span>
+                Investment Planner
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-text">
+                <span class="eyebrow">YOUR MONEY. YOUR FUTURE.</span>
+
+                <h1>Make your money<br>
+                    <span>work for you.</span>
+                </h1>
+
+                <p>
+                    Plan your investments, explore your growth potential,
+                    and take the first step toward financial freedom.
+                </p>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="hero-center">
+                    <span>↗</span>
+                    <p>Grow smarter</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator -->
+        <section class="calculator-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CALCULATOR</span>
+                    <h2>Build your wealth</h2>
+                </div>
+                <span class="calculator-tag">✦ Smart planning</span>
+            </div>
+
+            <!-- Investment Types -->
+            <div class="investment-types">
+
+                <button class="type-card active" data-type="sip">
+                    <div class="type-icon sip-icon">↗</div>
+                    <div>
+                        <h3>Monthly SIP</h3>
+                        <p>Invest monthly</p>
+                    </div>
+                </button>
+
+                <button class="type-card" data-type="lumpsum">
+                    <div class="type-icon lump-icon">◆</div>
+                    <div>
+                        <h3>Lump Sum</h3>
+                        <p>Invest once</p>
+                    </div>
+                </button>
+
+                <button class="type-card" data-type="stepup">
+                    <div class="type-icon step-icon">↑</div>
+                    <div>
+                        <h3>Step-Up SIP</h3>
+                        <p>Increase yearly</p>
+                    </div>
+                </button>
+
+            </div>
+
+            <!-- Input Form -->
+            <div class="calculator-card">
+
+                <div class="input-grid">
+
+                    <div class="input-group" id="initial-group">
+                        <label for="initial">Initial investment (₹)</label>
+                        <input type="number" id="initial" value="0" min="0">
+                        <small>Optional starting amount</small>
+                    </div>
+
+                    <div class="input-group" id="monthly-group">
+                        <label for="monthly">Monthly investment (₹)</label>
+                        <input type="number" id="monthly" value="5000" min="0">
+                        <small>Amount invested every month</small>
+                    </div>
+
+                    <div class="input-group hidden" id="lumpsum-group">
+                        <label for="lumpsum">One-time investment (₹)</label>
+                        <input type="number" id="lumpsum" value="100000" min="0">
+                        <small>Amount invested once</small>
+                    </div>
+
+                    <div class="input-group hidden" id="stepup-group">
+                        <label for="stepup">Annual increase (%)</label>
+                        <input type="number" id="stepup" value="10" min="0">
+                        <small>Increase your SIP every year</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rate">Expected annual return (%)</label>
+                        <input type="number" id="rate" value="12" min="0" step="0.1">
+                        <small>Estimated yearly return</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="years">Investment duration (years)</label>
+                        <input type="number" id="years" value="10" min="1" max="100">
+                        <small>How long you plan to invest</small>
+                    </div>
+
+                </div>
+
+                <button class="calculate-btn" id="calculate">
+                    Calculate my returns <span>↗</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section class="results-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR PROJECTION</span>
+                    <h2>Investment summary</h2>
+                </div>
+            </div>
+
+            <div class="results-grid">
+
+                <div class="result-card main-result">
+                    <span class="result-label">Estimated future value</span>
+                    <h2 id="final">₹0</h2>
+                    <span class="result-sub">Potential portfolio value</span>
+                </div>
+
+                <div class="result-card">
+                    <span class="result-label">Total invested</span>
+                    <h2 id="invested">₹0</h2>
+                    <span class="result-sub">Your contributions</span>
+                </div>
+
+                <div class="result-card">
+                    <span class="result-label">Estimated profit</span>
+                    <h2 id="profit">₹0</h2>
+                    <span class="result-sub">Potential growth</span>
+                </div>
+
+                <div class="result-card">
+                    <span class="result-label">Growth percentage</span>
+                    <h2 id="growth-percent">0%</h2>
+                    <span class="result-sub">Growth over invested amount</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Graph -->
+        <section class="chart-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">VISUAL ANALYSIS</span>
+                    <h2>Your wealth journey</h2>
+                </div>
+            </div>
+
+            <div class="chart-card">
+
+                <div class="chart-legend">
+                    <span><i class="legend-dot invested-dot"></i> Invested</span>
+                    <span><i class="legend-dot growth-dot"></i> Portfolio value</span>
+                </div>
+
+                <canvas id="growth-chart"></canvas>
+
+            </div>
+        </section>
+
+        <!-- Table -->
+        <section class="table-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YEAR BY YEAR</span>
+                    <h2>Growth breakdown</h2>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Invested amount</th>
+                                <th>Estimated value</th>
+                                <th>Growth</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="year-table">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-brand">✦ InvestWise</div>
+            <p>Plan today. Grow tomorrow.</p>
+            <p class="disclaimer">
+                Illustrative calculations only. Returns are not guaranteed.
+                This is not financial advice.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
